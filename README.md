@@ -47,8 +47,10 @@ dann Experimente mit Verdikt. Das Verdikt ist eine reine Funktion gerechneter Za
 3. **Zugriffe sind keine Zeit:** dieselben Verfahren in reinem Python, eingefroren (`lca_tables.json`, erzeugt von `tools/lca_make_tables.py`, `--check` rechnet die deterministischen Teile neu); Wanduhr und Zugriffe stehen getrennt.
 4. **Brücke Bereichsminimum:** ein Feld mit n ≤ 30 verschiedenen Werten wird zum Kartesischen Baum; die LCA ist die Position des Minimums, für alle Bereiche mit dem Kern geprüft.
 
-Heavy-Light-Zerlegung, Tarjans Offline-Verfahren und die Blockvariante mit linearer Vorberechnung kommen nur als Absatz vor („aus der Literatur, Zusammenfassung gelesen, Original nicht geprüft“: Harel und Tarjan 1984,
-Bender und Farach-Colton 2000, Tarjan offline, Sleator und Tarjan 1983).
+Heavy-Light-Zerlegung, Offline-Verfahren und die Blockvariante mit linearer Vorberechnung kommen nur als Absatz vor. Gelesen dazu: M. A. Bender, M. Farach-Colton, G. Pemmasani, S. Skiena, P. Sumazin,
+„Lowest Common Ancestors in Trees and Directed Acyclic Graphs“ ([Autorenfassung](https://www3.cs.stonybrook.edu/~bender/pub/JALG05-daglca.pdf), Abschnitte 1, 2 und Anhang A.1): Euler-Tour, Sparse Table mit O(n log n)
+Vorberechnung, Blocktechnik mit linearer Vorberechnung (als sequentielle Fassung des Verfahrens von Berkman und Vishkin), Kartesischer Baum. Den Offline-Fall (Tarjan) und sich ändernde Bäume (Cole und Hariharan) nennt
+diese Demo nur nach dieser Arbeit.
 
 ## Befunde (gemessen, keine Behauptungen)
 
@@ -98,9 +100,9 @@ Die Bäume jeder Zelle haben die Zufalls-Seeds 35 · 1.000 + t (t = 0 bis 29), d
 
 ## Ehrliche Grenzen
 
-* Feste Bäume: ändert sich der Baum, sind alle Tabellen neu zu bauen; Verfahren für wechselnde Bäume gibt es (Sleator und Tarjan), sie sind nicht gebaut.
-* Q\* gilt für gleichverteilte Anfragepaare; liegen die Anfragen nahe beieinander, gewinnt das naive Hochlaufen (Abstand 1 und 2).
-* Die 5 Zugriffe der Euler-Tour folgen aus dem Bau der Anfrage, sie sind nicht gemessen; die Vorberechnung wächst mit n log n (linear erst mit Blocktechnik, Literatur, Zusammenfassung gelesen).
+* Feste Bäume: ändert sich der Baum, sind alle Tabellen neu zu bauen; Verfahren für wechselnde Bäume gibt es (Cole und Hariharan, zitiert nach Bender u. a.), sie sind nicht gebaut.
+* Q\* gilt für gleichverteilte Anfragepaare; liegen die Anfragen nahe beieinander (Abstand 1 und 2), ist das naive Hochlaufen je Anfrage billiger als die Euler-Tour. Gegen das Lifting gilt das nicht durchweg (im Pfad bei Abstand 2: 3 gegen 4 Zugriffe).
+* Die 5 Zugriffe der Euler-Tour folgen aus dem Bau der Anfrage, sie sind nicht gemessen; die Vorberechnung wächst mit n log n (mit der Blocktechnik wird sie linear, Bender u. a., Abschnitt 2.4; nicht gebaut).
 * Zugriffe sind keine Sekunden: die Zeiten stammen von einem Rechner, wenigen Bäumen je Zelle (5 bei n = 10.000, 3 bei n = 100.000) und mehreren Wiederholungen; sie sind eine Beobachtung, keine Konstante. Eine Wiederholung der Wanduhr mit denselben Zufalls-Seeds unter anderer Rechnerlast ergab nach derselben Zählung 8 statt 10 von 14 Zellen; für rekursive Bäume mit n = 10.000 stieg das Verhältnis von Q\* nach der Uhr zu Q\* nach Zugriffen von 1,62 auf 5,26, für den Binärbaum von 1,99 auf 4,11. Die 4 Zellen ohne Schwelle nach der Uhr blieben dieselben.
 * Nur erfundene Bäume (sieben Formen), live bis n = 10.000 (je Baum 1.000 Paare), n = 100.000 nur eingefroren.
 * Die Bäume des Abstandsexperiments entstehen durch Wege ohne Umkehr von gleichverteilten Startknoten; Startknoten mit langen möglichen Wegen werden häufiger gezogen (benannte Verzerrung).
@@ -146,7 +148,6 @@ Die Bäume jeder Zelle haben die Zufalls-Seeds 35 · 1.000 + t (t = 0 bis 29), d
 ## Bewusst nicht umgesetzt
 
 * Heavy-Light-Zerlegung als viertes Verfahren (nur Absatz mit gemessenen Zahlen), Tarjans Offline-Verfahren, die Blockvariante mit linearer Vorberechnung, dynamische Bäume.
-* Eine eigene Erklärseite (die Erklärung teilt sich dieses Stück mit dem Stück zur Mitte des Baumnetzes auf der Website).
 * Größere Bäume live: n = 100.000 nur eingefroren.
 
 ## Lokal ausführen

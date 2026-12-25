@@ -97,8 +97,9 @@ with st.expander("So funktioniert die LCA-Anfrage", expanded=True):
 5. **Heavy-Light-Zerlegung (nur als Absatz, kein viertes Verfahren).** Jede Stelle bekommt als „schwerstes Kind“ das Kind mit dem größten Teilbaum; so zerfällt der Baum in Ketten, und ein Wurzelweg kreuzt höchstens ⌊log₂ *n*⌋ leichte Kanten.
    Gemessen mit einer Test-Referenz: im Pfad kostet jede Anfrage genau 4 Zugriffe; im vollständigen Binärbaum mit 511 Knoten kostet sie über alle 261.121 Paare im Mittel 28,188 Zugriffe, das naive Hochlaufen 14,094 (genau die Hälfte), die Euler-Tour 5.
    Die Zerlegung selbst zeigt die Demo „baum-zentrum-demo“ (Reiter „Zerlegen“); hier gibt es sie nur als Zahl.
-6. **Weitere Verfahren aus der Literatur (nicht gebaut; aus der Literatur, Zusammenfassung gelesen, Original nicht geprüft).** Harel und Tarjan (1984) und Bender und Farach-Colton (2000, „The LCA problem revisited“) nennen
-   Verfahren mit linearer Vorberechnung und konstanter Anfragezeit; für die Euler-Tour mit Sparse Table gilt dagegen *O*(*n* log *n*) Vorberechnung. **Tarjans Offline-Verfahren** (Union-Find) beantwortet alle Anfragen auf einmal, wenn sie im Voraus bekannt sind.
+6. **Weitere Verfahren aus der Literatur (nicht gebaut).** Die Euler-Tour mit Sparse Table braucht *O*(*n* log *n*) Vorberechnung. Zerlegt man die Euler-Folge zusätzlich in Blöcke, reicht **lineare Vorberechnung** bei konstanter
+   Anfragezeit (Bender u. a. 2005, Abschnitt 2.4: eine sequentielle Fassung des Verfahrens von Berkman und Vishkin). Sind alle Anfragen im Voraus bekannt, spricht man vom **Offline-Fall**; ihn hat schon Tarjan untersucht
+   (zitiert nach Bender u. a.).
         """
     )
     st.markdown("**Beispiel: ein erfundenes Organigramm mit 11 Stellen.** Wählen Sie zwei Stellen; die drei Verfahren antworten, die Zugriffe sind gezählt.")
@@ -217,7 +218,8 @@ getattr(st, kind)(text)
 st.markdown("**Pfad, exakt aus den Formeln** (Mittel über alle n² geordneten Paare, u = v eingeschlossen; Q* Euler gegen naiv):")
 st.dataframe(EV.pfad_tabelle(), hide_index=True, width="stretch")
 st.plotly_chart(V.build_je_knoten(EV.euler_je_knoten_zeilen()), width="stretch", key="je_knoten_chart")
-st.caption("Vorberechnung der Euler-Tour mit Sparse Table je Knoten (alle Zugriffe, gezählt nach der Rechenvorschrift des Kerns): sie wächst mit log n, weil die Sparse Table 2n − 1 Einträge je Stufe hält.")
+st.caption("Vorberechnung der Euler-Tour mit Sparse Table je Knoten (alle Zugriffe, gezählt nach der Rechenvorschrift des Kerns): sie wächst mit log n, weil über der Folge aus m = 2n − 1 Einträgen ⌊log₂ m⌋ Stufen liegen "
+           "(Stufe k hat m − 2^k + 1 Einträge).")
 
 st.markdown("---")
 
@@ -262,10 +264,10 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Der Baum ändert sich nicht.** | Fügt man Stellen hinzu oder hängt Teilbäume um, sind Tiefen, Sprungtabelle und Euler-Tour veraltet; die Demo baut sie neu. Verfahren für sich ändernde Bäume nennt die Literatur (Sleator und Tarjan, 1983; Zusammenfassung gelesen, Original nicht geprüft), die Demo baut sie nicht. | – |
-| **Die Anfragepaare sind gleichverteilt.** | Liegen die Anfragen nahe beieinander, schlägt das naive Hochlaufen die Vorberechnung: bei Abstand 1 und 2 kostet es 3 und 4 Zugriffe gegen 5 (Experiment „Abstand“). Die Schwelle Q* gilt nur für die gezogene Paarverteilung. | – |
+| **Der Baum ändert sich nicht.** | Fügt man Stellen hinzu oder hängt Teilbäume um, sind Tiefen, Sprungtabelle und Euler-Tour veraltet; die Demo baut sie neu. Verfahren für sich ändernde Bäume gibt es (Cole und Hariharan, zitiert nach Bender u. a. 2005), die Demo baut sie nicht. | – |
+| **Die Anfragepaare sind gleichverteilt.** | Liegen die Anfragen nahe beieinander, ist das naive Hochlaufen je Anfrage billiger als die Euler-Tour: bei Abstand 1 und 2 kostet es 3 und 4 Zugriffe gegen 5 (Experiment „Abstand“). Gegen das Lifting gilt das nicht durchweg (im Pfad kostet das Lifting bei Abstand 2 nur 3). Die Schwelle Q* gilt nur für die gezogene Paarverteilung. | – |
 | **Zugriffe zählen, nicht Sekunden.** | Python rechnet auf einem Rechner anders als gezählt; im Experiment „Zugriffe sind keine Zeit“ weicht die Schwelle nach der Uhr von der nach Zugriffen ab, in einigen Zellen gibt es nach der Uhr keine. | – |
-| **Die Euler-Tour kostet 5 Zugriffe.** | Das gilt durch den Bau der Anfrage (zwei Positionen, ein Logarithmus, zwei Tabelleneinträge), nicht durch Messung; die Vorberechnung wächst mit *n* log *n*, linear erst mit Blocktechnik (Literatur, Zusammenfassung gelesen). | – |
+| **Die Euler-Tour kostet 5 Zugriffe.** | Das gilt durch den Bau der Anfrage (zwei Positionen, ein Logarithmus, zwei Tabelleneinträge), nicht durch Messung; die Vorberechnung wächst mit *n* log *n*; mit der Blocktechnik wird sie linear (Bender u. a. 2005, Abschnitt 2.4; hier nicht gebaut). | – |
 | **Sieben Baumformen sind erfundene Fälle.** | Die Zahlen gelten für diese Formen und Größen (n bis 10.000 live, 100.000 eingefroren) und das Band über die gezogenen Bäume, nicht für echte Organigramme. | – |
 | **Eine Zählweise der Vorberechnung gilt.** | Je nach Zählweise (alle Zugriffe, Faustregel, nur Schreibzugriffe) liegt Q* im Standardfall um den Faktor 2,86 auseinander; nur die Größenordnung ist belastbar. | – |
 """
@@ -284,7 +286,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 * **Band statt Einzelwert.** Q* streut zwischen Bäumen derselben Form; die App zeigt Median und Band über die gezogenen Bäume und gibt die Zahl der Bäume an. Eine Aussage über „den“ Zufallsbaum gibt es nicht.
 * **Abstandsexperiment.** Wege ohne Umkehr von gleichverteilten Startknoten: Startknoten, von denen aus lange Wege möglich sind, werden häufiger gezogen. Im Pfad kostet das Lifting 2 + (Zahl der Einsen in d), also zwischen 3 und 7 Zugriffe für d bis 32; die Zahl springt mit d.
 * **Zeiten.** Die Wanduhr-Tabelle ist eingefroren (ein Rechner, Windows, Python 3.14, mit paralleler Last anderer Prozesse), mit mehreren Wiederholungen und wenigen Bäumen je Zelle: Minimum, Median und Maximum werden gezeigt, die Q* aus Medianen sind **eine Beobachtung**.
-* **Heavy-Light, Tarjan offline, Blockvariante:** nur als Absatz; die genannten Literaturverfahren sind nicht geprüft.
+* **Heavy-Light, Offline-Verfahren, Blockvariante:** nur als Absatz; Offline-Verfahren und Blockvariante sind nicht gebaut und nicht gemessen.
         """
     )
 
@@ -321,7 +323,9 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"$$\operatorname{lca}_{T(a)}(i,j)=\arg\min_{i\le t\le j}a_t$$")
     st.markdown(
         r"""
-**Literatur (aus der Literatur, Zusammenfassung gelesen, Original nicht geprüft).** Harel und Tarjan (1984); Bender und Farach-Colton (2000), „The LCA problem revisited“; Tarjans Offline-Verfahren mit Union-Find; Sleator und Tarjan (1983) für dynamische Bäume.
+**Literatur.** M. A. Bender, M. Farach-Colton, G. Pemmasani, S. Skiena, P. Sumazin, „Lowest Common Ancestors in Trees and Directed Acyclic Graphs“
+([Autorenfassung](https://www3.cs.stonybrook.edu/~bender/pub/JALG05-daglca.pdf)): Euler-Tour, Sparse Table, Blocktechnik und Kartesischer Baum (Abschnitt 2). Die dort genannten Arbeiten von Tarjan (offline),
+Berkman und Vishkin sowie Cole und Hariharan (sich ändernde Bäume) sind nur nach dieser Arbeit zitiert.
         """
     )
 
