@@ -293,6 +293,25 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gemeinsame-vorgesetzte-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Baum mit Wurzel und Elternfeld, gefragt wird für viele Paare von Knoten nach dem tiefsten gemeinsamen Vorfahren. Gesucht ist die Zahl der Anfragen, ab der sich eine Vorberechnung gegenüber dem Hochlaufen lohnt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$, $\mathrm{par}(i)$ | Zahl der Knoten und Elternknoten von $i$ |
+| $d(v)$, $h$ | Tiefe des Knotens $v$ (Kanten bis zur Wurzel) und größte Tiefe |
+| $\mathrm{lca}(u,v)$ | tiefster gemeinsamer Vorfahr von $u$ und $v$ |
+| $L$, $\mathrm{up}_k(v)$ | Zahl der Sprungstufen und Vorfahr von $v$ $2^k$ Stufen höher (höchstens die Wurzel) |
+| $m$, $K$, $\sigma$ | Länge der Euler-Folge, Zahl der Tabellenstufen und Summe der Stufenlängen |
+| $P_a$, $\bar c_a$ | Zugriffe der Vorberechnung und mittlere Zugriffe je Anfrage des Verfahrens $a$ |
+| $Q$, $Q^*$ | Zahl der Anfragen und Schwelle, ab der sich die Vorberechnung lohnt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gemeinsame-vorgesetzte-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Aufgabe.** Gegeben ein Baum mit Wurzel $0$, Elternfeld $\mathrm{par}$ ($\mathrm{par}(i) < i$), Tiefe $d(v)$ (Kantenzahl bis zur Wurzel). Die LCA von $u$ und $v$ ist der tiefste Knoten, der auf beiden Wurzelwegen liegt:
