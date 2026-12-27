@@ -96,12 +96,13 @@ def test_jede_aenderung_eines_reglers_hebt_die_hervorhebung_auf(state_key):
 
 
 def test_reihenfolge_der_abschnitte():
-    """Kopf, Einleitung, „So funktioniert“, Hauptansicht, Experimente, „Wo die Annahmen enden“, Annahmen-Expander, zuletzt „Mathematische Formulierung“."""
+    """Kopf, Einleitung, „In einfachen Worten“, „So funktioniert“, Hauptansicht, Experimente, „Wo die Annahmen enden“, Annahmen-Expander, zuletzt „Mathematische Formulierung“."""
     at = _app()
     ueberschriften = [m.value for m in at.markdown if m.value.startswith("## ") or m.value.startswith("### ")] + [s.value for s in at.subheader]
     assert any("Wann lohnt sich das Vorrechnen" in u for u in ueberschriften)
     labels = [e.label for e in at.expander]
-    assert labels[0].startswith("So funktioniert") and labels[-1] == "📐 Mathematische Formulierung"
+    assert labels[0] == "💬 In einfachen Worten" and labels[1].startswith("So funktioniert") and labels[-1] == "📐 Mathematische Formulierung"
+    assert labels.count("💬 In einfachen Worten") == 1
     assert "⚠️ Annahmen, Grenzen und bekannte Probleme" in labels
     sub = [s.value for s in at.subheader]
     assert sub[-1] == "🚧 Wo die Annahmen enden" and all(s.startswith("🔬") for s in sub[:-1])

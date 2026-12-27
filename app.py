@@ -82,6 +82,17 @@ und keine Beratung. Weiter unten: die **🔬 Experimente** (Abstand, „O(1) hei
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gemeinsame-vorgesetzte-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich vor, Sie sollen für zwei beliebige Stellen eines Organigramms sagen, wer die erste gemeinsame Vorgesetzte ist. **Ohne Vorbereitung** gehen Sie bei beiden die Kette nach oben, bis sich die Wege treffen. Das ist schnell, solange die Wege kurz sind, und mühsam bei langen Ketten. **Mit Vorbereitung** legen Sie vorher Tabellen an, die jede Frage mit wenigen Blicken beantworten, aber selbst Arbeit kosten. Lohnend ist das erst, wenn genug Fragen kommen: bei langen Ketten schon früh, bei kurzen Wegen spät oder nie. Gezählt werden dabei Zugriffe auf Listen, keine Sekunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gemeinsame-vorgesetzte-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die LCA-Anfrage", expanded=True):
     st.markdown(
         """
@@ -122,15 +133,6 @@ with st.expander("So funktioniert die LCA-Anfrage", expanded=True):
         f"Euler-Tour des Baums (21 Einträge, Nummern der Stellen): `{' '.join(map(str, folge))}`. Erstes Auftreten von *u* an Position {bsp['first'][int(bsp_u)]}, von *v* an Position {bsp['first'][int(bsp_v)]}; "
         f"der Bereich dazwischen ist `{' '.join(map(str, folge[fu:fv + 1]))}`, sein Eintrag kleinster Tiefe ist die Antwort **{antwort}**. Die Sparse Table hat {len(bsp['stufen'])} Stufen mit den Längen "
         f"{', '.join(map(str, bsp['stufen']))} (zusammen {sum(bsp['stufen'])} Einträge); Binary Lifting hat *L* = {bsp['L']} Stufen."
-    )
-
-with st.expander("💬 In einfachen Worten"):
-    st.markdown(
-        """
-Stellen Sie sich vor, Sie sollen für zwei beliebige Mitarbeitende sagen, wer die erste Vorgesetzte ist, die beiden gemeinsam hat. **Ohne Vorbereitung** gehen Sie bei beiden die Vorgesetztenkette nach oben, bis sich die Wege treffen:
-das ist bei flachen Hierarchien schnell und bei langen Ketten mühsam. **Mit Vorbereitung** legen Sie vorher Tabellen an, die jede einzelne Anfrage fast sofort beantworten, aber selbst Arbeit kosten.
-Die Demo zählt, **ab wie vielen Anfragen sich diese Vorarbeit bezahlt macht**: bei langen Ketten schon früh, bei flachen Hierarchien erst sehr spät oder nie.
-        """
     )
 
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
